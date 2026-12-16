@@ -2,6 +2,9 @@ node_modules/
 build/
 dist/
 dev-dist/
+desktop-exe/node_modules/
+desktop-exe/web/
+desktop-installer-output/
 .playwright-cli/
 coverage/
 .DS_Store

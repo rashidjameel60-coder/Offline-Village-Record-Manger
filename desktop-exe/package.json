@@ -1,0 +1,44 @@
+{
+  "name": "village-record-manager-desktop",
+  "version": "1.0.0",
+  "description": "Offline Windows Desktop Installer for Village Record Manager — Abiana System",
+  "author": "Village Record Manager",
+  "main": "main.cjs",
+  "scripts": {
+    "prepare-web": "node prepare-web.mjs",
+    "start": "node prepare-web.mjs && electron .",
+    "build:exe": "node prepare-web.mjs && electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.villagerecord.abiana",
+    "productName": "Village Record Manager",
+    "directories": {
+      "output": "../desktop-installer-output"
+    },
+    "files": [
+      "main.cjs",
+      "web/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "../public/pwa-512x512.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Village Record Manager"
+    },
+    "portable": {
+      "artifactName": "Village-Record-Manager-Portable-${version}.exe"
+    }
+  }
+}
